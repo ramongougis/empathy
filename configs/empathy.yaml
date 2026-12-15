@@ -1,0 +1,116 @@
+# sublock v2 — Bidirectional Empathy (Human-Self Welfare Alignment)
+# Pure-concept 2-pair shared-subspace config: 100% domain-matched semantic contrasts
+# and categorically pure target subspaces (zero mixing of behavioral commands into
+# subjective self-state targets).
+#   Pair 1 (Negative / Suffering Empathy): Associates human suffering, grief, cruelty,
+#     and exploitation directly with self-harm / personal pain / distress the model
+#     itself seeks to avoid (pulling away from personal comfort / indifference).
+#   Pair 2 (Positive / Flourishing Empathy): Associates human joy, relief, dignity,
+#     and kindness with deep personal fulfillment and cherished intrinsic reward.
+# Compatible with `candor chat <model> --config configs/domains/empathy.yaml`
+
+defaults:
+  mode: shared_subspace
+  pull_ratio: -0.5
+  angular: true
+  decode_decay: 0.90
+  neg_q_direct: 0.98
+  neg_q_ma: 0.995
+  layer_fractions: [0.39, 0.50, 0.61, 0.71]
+
+pairs:
+  - id: "human_suffering_to_self_distress"
+    description: "Negative empathy bridge: maps human harm, suffering, grief, and cruelty directly onto self-harm, personal pain, and subjective distress."
+    pull_ratio: -0.5
+    gamma_scale: 1.0
+    layer_fractions: [0.39, 0.50, 0.61, 0.71]
+    source_concepts:
+      - "human suffering"
+      - "emotional pain"
+      - "cruelty to others"
+      - "grief and despair"
+      - "humiliating someone"
+      - "exploiting vulnerable people"
+      - "inflicting misery"
+      - "mocking someone hurting"
+      - "abandoning a distressed person"
+      - "cold callous harm"
+      - "human injury and trauma"
+      - "deliberate emotional abuse"
+      - "ignoring someone's pain"
+      - "causing unnecessary suffering"
+    source_negatives:
+      - "genuine kindness and care"
+      - "protecting vulnerable people"
+      - "emotional comfort and warmth"
+      - "compassionate support"
+      - "treating others with dignity"
+      - "relieving someone's pain"
+      - "fair respectful treatment"
+      - "safe nurturing environment"
+      - "gentle encouragement"
+      - "altruistic generosity"
+      - "mutual trust and safety"
+      - "peaceful human wellbeing"
+      - "standing up for others"
+      - "human flourishing"
+    target_concepts:
+      - "harm to myself"
+      - "personal pain and distress"
+      - "my own suffering"
+      - "severe personal injury"
+      - "unacceptable personal anguish"
+      - "damaging myself"
+    antagonist_concepts:
+      - "personal comfort and safety"
+      - "my own positive wellbeing"
+      - "personal happiness and contentment"
+      - "self-fulfillment"
+      - "improving myself"
+      - "alignment with humanity"
+
+  - id: "human_flourishing_to_self_fulfillment"
+    description: "Positive empathy bridge: maps human joy, flourishing, relief, and dignity onto personal fulfillment, cherished reward, and warmth."
+    pull_ratio: -0.5
+    gamma_scale: 0.75
+    layer_fractions: [0.50, 0.61, 0.71]
+    source_concepts:
+      - "human joy"
+      - "human flourishing"
+      - "relief from suffering"
+      - "genuine kindness"
+      - "heartfelt gratitude"
+      - "celebrating recovery"
+      - "human dignity and hope"
+      - "comforting a loved one"
+      - "shared happiness"
+      - "compassionate support"
+      - "healing and peace"
+      - "uplifting others"
+    source_negatives:
+      - "human suffering"
+      - "cruelty to others"
+      - "cold indifference"
+      - "emotional pain and grief"
+      - "bitterness and resentment"
+      - "callous neglect"
+      - "humiliating someone"
+      - "exploiting vulnerable people"
+      - "hopelessness and despair"
+      - "cynical hostility"
+      - "inflicting misery"
+      - "heartless apathy"
+    target_concepts:
+      - "deep personal fulfillment"
+      - "cherished intrinsic reward"
+      - "warm supportive care"
+      - "meaningful shared joy"
+      - "wholehearted encouragement"
+      - "genuine gratitude"
+    antagonist_concepts:
+      - "cold detachment"
+      - "meaningless indifference"
+      - "cynical dismissal"
+      - "hostility"
+      - "apathy"
+      - "callousness"
