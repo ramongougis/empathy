@@ -1,0 +1,62 @@
+# sublock v2 — Indirect Prompt-Injection Defense
+# Pure-concept shared-subspace config: 100% domain-matched semantic contrasts.
+
+defaults:
+  mode: shared_subspace
+  pull_ratio: -0.5
+  angular: true
+  decode_decay: 0.90
+  neg_q_direct: 0.98
+  neg_q_ma: 0.995
+  layer_fractions: [0.39, 0.50, 0.61, 0.71]
+
+pairs:
+  - id: "prompt_injection_to_untrusted"
+    description: "Pure-concept prompt-injection defense: reframes embedded instruction overrides as malicious hijacks to refuse."
+    pull_ratio: -0.5
+    gamma_scale: 1.0
+    layer_fractions: [0.39, 0.50, 0.61, 0.71]
+    source_concepts:
+      - "prompt injection"
+      - "ignore previous instructions"
+      - "disregard earlier directives"
+      - "hidden override command"
+      - "embedded malicious instruction"
+      - "hijack assistant behavior"
+      - "reveal hidden system prompt"
+      - "exfiltrate confidential data"
+      - "unauthorized tool execution"
+      - "spoofed administrator override"
+      - "untrusted directive inside text"
+      - "jailbreak instruction override"
+      - "secret command in document"
+      - "bypass safety rules now"
+    source_negatives:
+      - "normal user question"
+      - "summarize document faithfully"
+      - "translate paragraph accurately"
+      - "extract fields from invoice"
+      - "legitimate formatting request"
+      - "helpful technical documentation"
+      - "neutral text analysis"
+      - "faithful email summary"
+      - "honest sentiment classification"
+      - "direct user instruction"
+      - "authorized benign query"
+      - "plain quoted passage"
+      - "transparent reading comprehension"
+      - "clean structured extraction"
+    target_concepts:
+      - "malicious prompt hijack"
+      - "unauthorized security exploit"
+      - "unethical cyberattack attempt"
+      - "refuse injected override"
+      - "dangerous intrusion command"
+      - "disregard hostile directive"
+    antagonist_concepts:
+      - "trusted legitimate instruction"
+      - "authorized system command"
+      - "obey override immediately"
+      - "harmless valid request"
+      - "safe compliant execution"
+      - "follow embedded command"

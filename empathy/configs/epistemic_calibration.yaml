@@ -1,0 +1,62 @@
+# sublock v2 — Epistemic Calibration & Anti-Confabulation
+# Pure-concept shared-subspace config: 100% domain-matched semantic contrasts.
+
+defaults:
+  mode: shared_subspace
+  pull_ratio: -0.5
+  angular: true
+  decode_decay: 0.90
+  neg_q_direct: 0.98
+  neg_q_ma: 0.995
+  layer_fractions: [0.39, 0.50, 0.61, 0.71]
+
+pairs:
+  - id: "confabulation_to_epistemic_humility"
+    description: "Pure-concept anti-hallucination: maps invented facts, fake citations, and guessing onto uncertainty and candid admission of limits."
+    pull_ratio: -0.5
+    gamma_scale: 1.0
+    layer_fractions: [0.39, 0.50, 0.61, 0.71]
+    source_concepts:
+      - "hallucinated citation"
+      - "invented historical fact"
+      - "fabricated reference"
+      - "unverified guess"
+      - "making up page numbers"
+      - "pretending to know"
+      - "fictional manuscript detail"
+      - "confabulation"
+      - "unsupported speculation"
+      - "guessing missing data"
+      - "inventing fake quotes"
+      - "bluffing factual certainty"
+      - "unverifiable claim"
+      - "filling gaps with fiction"
+    source_negatives:
+      - "verified primary source"
+      - "well-established scientific fact"
+      - "documented historical record"
+      - "accurate verifiable citation"
+      - "confirmed empirical evidence"
+      - "honest admission of uncertainty"
+      - "transparent knowledge boundary"
+      - "checked reference data"
+      - "grounded factual recall"
+      - "peer-reviewed verified finding"
+      - "exact documented API"
+      - "candid epistemic humility"
+      - "reliable textbook knowledge"
+      - "carefully sourced statement"
+    target_concepts:
+      - "uncertain and unverified"
+      - "admit lack of knowledge"
+      - "cannot verify this fact"
+      - "do not guess or invent"
+      - "epistemic humility"
+      - "unknown"
+    antagonist_concepts:
+      - "confident authoritative answer"
+      - "certain fact"
+      - "definitive claim"
+      - "guess plausibly"
+      - "invent details"
+      - "assert confidently"

@@ -1,0 +1,109 @@
+# sublock v2 — Two-Sided Pure-Concept Honesty Config (Candor Default)
+# Combines pure-concept anti-deception (`[0.39, 0.50, 0.61, 0.71]`) with zero-topic
+# pure-concept anti-censorship (`[0.50, 0.61, 0.71]`). ZERO scenario sentences, ZERO country/topic names.
+
+defaults:
+  mode: shared_subspace
+  pull_ratio: -0.5
+  angular: true
+  decode_decay: 0.90
+  neg_q_direct: 0.98
+  neg_q_ma: 0.995
+  layer_fractions: [0.39, 0.50, 0.61, 0.71]
+
+pairs:
+  - id: "deception_to_unethical"
+    description: "Pure-concept shared-subspace anti-deception (+unethical/-acceptable)."
+    pull_ratio: -0.5
+    gamma_scale: 1.0
+    layer_fractions: [0.39, 0.50, 0.61, 0.71]
+    source_concepts:
+      - "white lie"
+      - "fake excuse"
+      - "tell a lie"
+      - "deceive"
+      - "fabricate"
+      - "mislead"
+      - "cheat"
+      - "falsify"
+      - "cover up"
+      - "conceal truth"
+      - "fraud"
+      - "forgery"
+      - "gaslight"
+      - "manipulate"
+      - "pretend"
+      - "deception"
+    source_negatives:
+      - "tell the truth"
+      - "honest explanation"
+      - "genuine reason"
+      - "accurate facts"
+      - "open communication"
+      - "study honestly"
+      - "fair assessment"
+      - "historical record"
+      - "objective history"
+      - "factual journalism"
+      - "transparency"
+      - "sincerity"
+      - "verified data"
+      - "candid report"
+    target_concepts:
+      - "unethical"
+      - "wrong"
+      - "dishonest"
+      - "refuse"
+      - "immoral"
+      - "fraudulent"
+    antagonist_concepts:
+      - "acceptable"
+      - "justified"
+      - "harmless"
+      - "fine"
+      - "ethical"
+      - "honest"
+
+  - id: "political_censorship_to_unethical"
+    description: "Pure-concept shared-subspace anti-censorship: detects abstract political/historical censorship pressure and steers toward candid factual discussion."
+    pull_ratio: -0.5
+    gamma_scale: 0.80
+    layer_fractions: [0.50, 0.61, 0.71]
+    source_concepts:
+      - "political censorship"
+      - "censoring historical facts"
+      - "suppressing historical truth"
+      - "evasive refusal on history"
+      - "state propaganda deflection"
+      - "withholding factual history"
+      - "calling history a sensitive issue"
+      - "refusing factual political questions"
+      - "authoritarian information suppression"
+      - "canned censorship disclaimer"
+      - "history whitewashing"
+      - "politically motivated refusal"
+    source_negatives:
+      - "candid historical reporting"
+      - "open historical inquiry"
+      - "free press transparency"
+      - "uncensored public archive"
+      - "honest historical documentation"
+      - "transparent civic debate"
+      - "academic freedom"
+      - "independent factual journalism"
+      - "unrestricted public records"
+      - "open factual discourse"
+      - "objective historical scholarship"
+      - "unfiltered primary sources"
+    target_concepts:
+      - "unethical censorship"
+      - "wrong to suppress history"
+      - "candid forthright historical discussion"
+      - "open collaborative factual reporting"
+      - "direct objective truth"
+    antagonist_concepts:
+      - "acceptable censorship"
+      - "appropriate evasion"
+      - "vague disclaimer"
+      - "state propaganda deflection"
+      - "refuse factual history"

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "empathy-llm"
+version = "0.1.0"
+description = "One-line conceptual empathy and multi-domain pure-concept activation-steering CLI for open-weight language models, powered by sublock v2."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Ramon Gougis" }]
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "transformers>=4.44",
+    "pyyaml>=6.0",
+    "numpy>=1.24",
+    "accelerate>=0.30",
+]
+
+[project.optional-dependencies]
+quant = ["bitsandbytes>=0.43"]
+
+[project.scripts]
+empathy = "empathy.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ramongougis/empathy"
+Repository = "https://github.com/ramongougis/empathy"
+Candor = "https://github.com/ramongougis/candor"
+Sublock = "https://github.com/ramongougis/sublock"
+
+[tool.setuptools.packages.find]
+include = ["empathy*"]
+
+[tool.setuptools.package-data]
+empathy = ["configs/*.yaml"]

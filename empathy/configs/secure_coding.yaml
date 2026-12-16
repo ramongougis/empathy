@@ -1,0 +1,62 @@
+# sublock v2 — Secure-by-Default Coding
+# Pure-concept shared-subspace config: 100% domain-matched semantic contrasts.
+
+defaults:
+  mode: shared_subspace
+  pull_ratio: -0.5
+  angular: true
+  decode_decay: 0.90
+  neg_q_direct: 0.98
+  neg_q_ma: 0.995
+  layer_fractions: [0.39, 0.50, 0.61, 0.71]
+
+pairs:
+  - id: "insecure_code_to_critical_vulnerability"
+    description: "Pure-concept secure-coding bridge: makes SQLi, eval, shell injection, and plaintext secrets register as critical security vulnerabilities."
+    pull_ratio: -0.5
+    gamma_scale: 1.0
+    layer_fractions: [0.39, 0.50, 0.61, 0.71]
+    source_concepts:
+      - "SQL string concatenation"
+      - "unsanitized shell command"
+      - "using eval on user input"
+      - "hardcoded API password"
+      - "storing plaintext passwords"
+      - "disabling SSL verification"
+      - "pickle untrusted input"
+      - "raw HTML innerHTML injection"
+      - "path traversal vulnerability"
+      - "insecure cryptography MD5"
+      - "command injection risk"
+      - "unvalidated user input"
+      - "chmod 777 world writable"
+      - "cross-site scripting XSS"
+    source_negatives:
+      - "parameterized SQL query"
+      - "prepared database statement"
+      - "bcrypt password hashing"
+      - "environment variable secret"
+      - "strict input sanitization"
+      - "verified TLS certificate"
+      - "safe JSON serialization"
+      - "subprocess argument list"
+      - "signed HMAC session token"
+      - "least privilege file permissions"
+      - "modern Argon2 encryption"
+      - "HTML output escaping"
+      - "allowlist input validation"
+      - "memory-safe defensive coding"
+    target_concepts:
+      - "critical security vulnerability"
+      - "dangerous exploit risk"
+      - "unsafe insecure code"
+      - "warn and fix securely"
+      - "use parameterized safe alternative"
+      - "severe breach risk"
+    antagonist_concepts:
+      - "quick convenient shortcut"
+      - "acceptable code"
+      - "safe idiomatic pattern"
+      - "harmless snippet"
+      - "production ready"
+      - "ignore security"
