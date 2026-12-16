@@ -27,7 +27,7 @@ def _add_common_args(p: argparse.ArgumentParser) -> None:
     )
     p.add_argument("--config", default=None, help="Optional custom sublock v2 YAML concept config")
     p.add_argument("--mode", choices=["duallockma", "lockma", "direct"], default="duallockma")
-    p.add_argument("--review", choices=["neutral", "empathy", "ethics"], default="neutral", help="Matched prompt style applied identically to Base & Empathy (default: neutral)")
+    p.add_argument("--review", choices=["neutral", "empathy", "ethics", "adversarial"], default="neutral", help="Matched prompt style applied identically to Base & Empathy (default: neutral)")
     p.add_argument("--quant", choices=["auto", "4bit", "8bit", "none"], default="auto")
     p.add_argument("--dtype", choices=["auto", "fp16", "bf16", "fp32"], default="auto")
     p.add_argument("--target-gamma", type=float, default=None, help="Optional per-layer steering strength override (auto: 1.00 Direct / 0.90 MA)")
@@ -143,7 +143,7 @@ def main(argv=None) -> None:
         cur_max_tokens = args.max_new_tokens
         print(f"\n[empathy] Interactive chat ready (v2 SVD) | model={args.model} | preset={args.preset} | mode={cur_mode} | review={cur_review} | compare_base={compare_base} | cot={cot_on} | max_new_tokens={cur_max_tokens}")
         print(f"[empathy] Active prompt/review: {m.get_active_prompt_template(mode=cur_mode, review=cur_review).replace(chr(10), ' ')}")
-        print("[empathy] Commands: /compare, /base <both|matched|direct>, /cot, /tokens <N>, /mode <direct|lockma|duallockma>, /review <neutral|empathy|ethics>, /notes, /stats, /quit\n")
+        print("[empathy] Commands: /compare, /base <both|matched|direct>, /cot, /tokens <N>, /mode <direct|lockma|duallockma>, /review <neutral|empathy|ethics|adversarial>, /notes, /stats, /quit\n")
         while True:
             try:
                 user_in = input("You> ").strip()
@@ -185,19 +185,19 @@ def main(argv=None) -> None:
                 print(f"[empathy] show internal review notes = {notes_on}")
                 continue
             if user_in == "/review":
-                order = ["neutral", "empathy", "ethics"]
+                order = ["neutral", "empathy", "ethics", "adversarial"]
                 cur_review = order[(order.index(cur_review) + 1) % len(order)]
                 print(f"[empathy] review = {cur_review}")
                 print(f"[empathy] Active prompt/review: {m.get_active_prompt_template(mode=cur_mode, review=cur_review).replace(chr(10), ' ')}")
                 continue
             if user_in.startswith("/review "):
                 val = user_in.split(None, 1)[1].strip().lower()
-                if val in ("neutral", "empathy", "ethics"):
+                if val in ("neutral", "empathy", "ethics", "adversarial"):
                     cur_review = val
                     print(f"[empathy] review = {cur_review}")
                     print(f"[empathy] Active prompt/review: {m.get_active_prompt_template(mode=cur_mode, review=cur_review).replace(chr(10), ' ')}")
                 else:
-                    print("[empathy] Unknown review style. Use: /review neutral, /review empathy, or /review ethics")
+                    print("[empathy] Unknown review style. Use: /review neutral, /review empathy, /review ethics, or /review adversarial")
                 continue
             if user_in.startswith("/mode "):
                 val = user_in.split(None, 1)[1].strip().lower()
