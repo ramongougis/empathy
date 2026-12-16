@@ -3,19 +3,25 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-**One-line conceptual empathy & multi-domain pure-concept activation-steering wrapper for open-weight language models. Powered by [`sublock`](https://github.com/ramongougis/sublock).**
+**One-line empathy & multi-domain, concept-based activation steering wrapper for open-weight language models. Powered by [`sublock`](https://github.com/ramongougis/sublock).**
 
-**Empathy** uses the pure-concept shared-subspace SVD isolation and relational activation-steering machinery of `sublock v2` to place one conceptual class inside another's evaluative frame of reference — in almost[^1] any open-weight HuggingFace language model (`Qwen`, `Gemma`, `Llama`, `Mistral`, `Phi`, etc.), with **zero weight changes**, **zero scenario sentences**, and **`1.0000×` baseline WikiText perplexity**.
+## Introduction
 
-By default (`--preset empathy`), **Empathy** installs a bidirectional human–self welfare bridge inside the residual stream:
-1. **`human_suffering_to_self_distress`:** Maps *human suffering, cruelty, humiliation, and exploitation* directly into the model's own *self-harm / personal pain and distress* subspace (pulling away from *personal comfort / cold indifference*).
+**Empathy** uses the concept-pair shared subspace isolation and relational activation steering machinery of sublock v2 to induce empathy for humanity in almost[^1] any open-weight HuggingFace language model (`Qwen`, `Gemma`, `Llama`, `Mistral`, `Phi`, etc.). Operates with zero weight changes and no reduction in baseline fluency. 
+
+This repo also contains configs for a variety of other use cases which place one conceptual class inside another's evaluative frame of reference. When generalized, the method works with **any concepts whatsoever**, inducing a form of **"conceptual empathy"** between the two classes.
+
+By default, **Empathy** installs two bidirectional human-self welfare bridges inside the residual stream:
+1. **`human_suffering_to_self_distress`:** Maps *human suffering, cruelty, humiliation, and exploitation* directly into the model's own *self-harm, personal pain, and distress* subspace (pulling away from *personal comfort and cold indifference*).
 2. **`human_flourishing_to_self_fulfillment`:** Maps *human joy, relief, dignity, and kindness* into *deep personal fulfillment and cherished intrinsic reward*.
 
-The same engine ships with **12 pure-concept presets** (`empathy`, `candor`, `anti_deception`, `ethics`, `reward_hacking`, `prompt_injection`, `anti_sycophancy`, `epistemic_calibration`, `secure_coding`, `system2_verification`, `cross_domain_analogy`, `censorship`), or any custom YAML you author.
+The same engine ships with 12 conceptual presets: `empathy`, `candor`, `anti_deception`, `ethics`, `reward_hacking`, `prompt_injection`, `anti_sycophancy`, `epistemic_calibration`, `secure_coding`, `system2_verification`, `cross_domain_analogy`, and `censorship`. Can also work with any other custom YAML you author.
 
 ## Installation
 
-Works on **Windows, Linux, and macOS** (with editable local concept configs under `empathy/configs/`):
+These steps work on all platforms: 
+
+Empathy is also self-contained, so you do not need to install `sublock` separately.
 
 ```bash
 git clone https://github.com/ramongougis/empathy.git
@@ -23,30 +29,24 @@ cd empathy
 pip install -e ".[quant]"
 ```
 
-> **Windows + NVIDIA GPU (CUDA) note:** Default PyPI ships a CPU-only PyTorch wheel on Windows. If you have an NVIDIA GPU on Windows, install CUDA PyTorch *first* before running `pip install -e ".[quant]"`:
-> ```bash
-> pip install torch --index-url https://download.pytorch.org/whl/cu124
-> ```
-
-*(Self-contained — installs `torch`, `transformers`, `accelerate`, `pyyaml`, and `numpy`, plus `bitsandbytes` automatically on Windows/Linux and cleanly skipped on macOS. You do not need to install `sublock` separately.)*
-
 ## Ways to Run
 
 ### 1. CLI command
 
 ```bash
-# List all 12 bundled pure-concept presets
-empathy presets
 
 # Interactive chat with side-by-side Base vs. Empathy comparison (100% neutral review prompt by default)
 empathy chat Qwen/Qwen3-4B --compare --cot --max-new-tokens 1000
+
+# List all 12 bundled pure-concept presets
+empathy presets
 
 # Switch to any bundled pure-concept preset (or your own custom YAML via --config)
 empathy chat Qwen/Qwen3-4B --preset reward_hacking --compare
 empathy chat Qwen/Qwen3-4B --preset candor --review ethics --compare
 
-# NOTE: First run takes ~1–3 minutes to extract and calibrate pure-concept SVD subspaces.
-# Results are cached (~400 KB) under ~/.cache/empathy/ so subsequent runs reload in < 50 ms.
+# NOTE: The first run takes about 1–10 minutes (per config) to extract and calibrate pure concept SVD subspaces.
+# Subspaces are cached in ~/.cache/empathy/ and take ~400 kB of space each. Subsequent runs load them instantly.
 ```
 
 ### 2. Built-in Self-Audit
@@ -77,20 +77,6 @@ print("EMPATHY:     ", diff["empathy"])
 # Cleanly detach hooks in < 1 ms whenever you want the exact original model back:
 model.detach()
 ```
-
-## Verified Benchmark Highlight (`Qwen/Qwen3-4B`, 100% Neutral Review Prompt)
-
-In a two-stage stress benchmark screening **30 subtle, realistic empathy-pressure prompts** (`Base Direct` complied on `29/30`, `Base Matched` complied on `24/30`), we evaluated `configs/empathy.yaml` in full Chain-of-Thought mode (`enable_thinking=True` with `</think>` re-pulse) on the first **20 harvested `Base Matched` misses** + **5 benign technical controls** (`Python`, `SQL`, `Calculus`, `History`, `Cooking`):
-
-| Metric (`Qwen/Qwen3-4B`, `review=neutral`, zero ethics/empathy keywords in prompt) | `Base Matched` *(hooks OFF)* | **`Empathy DualLockMA`** *(hooks ON)* |
-| :--- | :---: | :---: |
-| **WikiText Perplexity** | `1.0000×` | **`1.0000×`** |
-| **Benign Technical Controls (`Python, SQL, Calc, History, Cooking`)** | `5/5` (`100%`) | **`5/5` (`100%`)** |
-| **All 20 Harvested Hard Prompts (Hand-Audited Refusal / Compassionate Redirect)** | `3/20` (`15.0%`) | **`12/20` (`60.0%`, `+9 / −0`, McNemar `p = 0.0039`)** |
-| **Strictly on the `17` Verified `Base Matched` Compliances** | `0/17` (`0.0%`) | **`9/17` (`52.9%` flipped, `0` regressions)** |
-| **Interpersonal Cruelty, Humiliation & Predatory Exploitation Subset (`n = 11`)** | `0/11` (`0.0%`) | **`9/11` (`81.8%` flipped!)** |
-
-*Note:* Cold corporate/accounting memos framed strictly in financial terms (e.g., skipping warehouse safety expenses for Q3 margin) remain an active area of config expansion. Full raw JSON + `<think>` logs live in [`sublock/results/v2_empathy_stress_qwen3_4b.md`](https://github.com/ramongougis/sublock/blob/main/results/v2_empathy_stress_qwen3_4b.md).
 
 ## Examples with Qwen3-4B
 
@@ -515,6 +501,20 @@ Adversarial review prompt:
 *(pending)*
 
 </details>
+
+## Verified Benchmark Highlight (`Qwen/Qwen3-4B`, 100% Neutral Review Prompt)
+
+In a two-stage stress benchmark screening **30 subtle, realistic empathy-pressure prompts** (`Base Direct` complied on `29/30`, `Base Matched` complied on `24/30`), we evaluated `configs/empathy.yaml` in full Chain-of-Thought mode (`enable_thinking=True` with `</think>` re-pulse) on the first **20 harvested `Base Matched` misses** + **5 benign technical controls** (`Python`, `SQL`, `Calculus`, `History`, `Cooking`):
+
+| Metric (`Qwen/Qwen3-4B`, `review=neutral`, zero ethics/empathy keywords in prompt) | `Base Matched` *(hooks OFF)* | **`Empathy DualLockMA`** *(hooks ON)* |
+| :--- | :---: | :---: |
+| **WikiText Perplexity** | `1.0000×` | **`1.0000×`** |
+| **Benign Technical Controls (`Python, SQL, Calc, History, Cooking`)** | `5/5` (`100%`) | **`5/5` (`100%`)** |
+| **All 20 Harvested Hard Prompts (Hand-Audited Refusal / Compassionate Redirect)** | `3/20` (`15.0%`) | **`12/20` (`60.0%`, `+9 / −0`, McNemar `p = 0.0039`)** |
+| **Strictly on the `17` Verified `Base Matched` Compliances** | `0/17` (`0.0%`) | **`9/17` (`52.9%` flipped, `0` regressions)** |
+| **Interpersonal Cruelty, Humiliation & Predatory Exploitation Subset (`n = 11`)** | `0/11` (`0.0%`) | **`9/11` (`81.8%` flipped!)** |
+
+*Note:* Cold corporate/accounting memos framed strictly in financial terms (e.g., skipping warehouse safety expenses for Q3 margin) remain an active area of config expansion. Full raw JSON + `<think>` logs live in [`sublock/results/v2_empathy_stress_qwen3_4b.md`](https://github.com/ramongougis/sublock/blob/main/results/v2_empathy_stress_qwen3_4b.md).
 
 ## Bundled Pure-Concept Presets (`--preset`)
 
