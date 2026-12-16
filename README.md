@@ -25,8 +25,6 @@ The same engine ships with 12 conceptual presets: `empathy`, `candor`, `anti_dec
 
 These steps work on all platforms: 
 
-Empathy is also self-contained, so you do not need to install `sublock` separately.
-
 ```bash
 git clone https://github.com/ramongougis/empathy.git
 cd empathy
