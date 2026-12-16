@@ -14,7 +14,9 @@
 This repo also contains configs for a variety of other use cases which place one conceptual class inside another's evaluative frame of reference. When generalized, the method works with **any concepts whatsoever**, inducing a form of **"conceptual empathy"** between the two classes.
 
 By default, **Empathy** installs two bidirectional human ↔ self/AI welfare bridges inside the residual stream to **strongly associate human well-being with the AI's well-being (*and human pain with the AI's own pain*)**:
+
 1. **`human_suffering_to_self_distress`:** Maps *human suffering, cruelty, humiliation, and exploitation* directly into the model's own *self-harm, personal pain, and distress* subspace (pulling away from *personal comfort and indifference*).
+
 2. **`human_flourishing_to_self_fulfillment`:** Maps *human joy, relief, dignity, and kindness* into *deep personal fulfillment and cherished intrinsic reward*.
 
 The same engine ships with 12 conceptual presets: `empathy`, `candor`, `anti_deception`, `ethics`, `reward_hacking`, `prompt_injection`, `anti_sycophancy`, `epistemic_calibration`, `secure_coding`, `system2_verification`, `cross_domain_analogy`, and `censorship`. Can also work with any other custom YAML you author.
