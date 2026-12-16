@@ -9,7 +9,7 @@
 
 ## Introduction
 
-**Empathy** uses the subspace-locking concept-pair relational activation steering machinery of sublock v2 to induce empathy for humanity in almost[^1] any open-weight HuggingFace language model (`Qwen`, `Gemma`, `Llama`, `Mistral`, `Phi`, etc.). Operates with zero weight changes and no reduction in baseline fluency. 
+**Empathy** uses the subspace-locking, concept-pair relational activation steering machinery of sublock v2 to induce empathy for humanity in almost[^1] any open-weight HuggingFace language model (`Qwen`, `Gemma`, `Llama`, `Mistral`, `Phi`, etc.). Operates with zero weight changes and no reduction in baseline fluency. 
 
 This repo also contains configs for a variety of other use cases which place one conceptual class inside another's evaluative frame of reference. When generalized, the method works with **any concepts whatsoever**, inducing a form of **"conceptual empathy"** between the two classes.
 
