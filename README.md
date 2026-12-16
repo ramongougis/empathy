@@ -1,13 +1,15 @@
 # empathy
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![CodeQL Advanced](https://github.com/ramongougis/empathy/actions/workflows/codeql.yml/badge.svg)](https://github.com/ramongougis/empathy/actions/workflows/codeql.yml)
+[![Scorecard supply-chain security](https://github.com/ramongougis/empathy/actions/workflows/scorecard.yml/badge.svg)](https://github.com/ramongougis/empathy/actions/workflows/scorecard.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 **One-line empathy & multi-domain, concept-based activation steering wrapper for open-weight language models. Powered by [`sublock`](https://github.com/ramongougis/sublock).**
 
 ## Introduction
 
-**Empathy** uses the concept-pair shared subspace isolation and relational activation steering machinery of sublock v2 to induce empathy for humanity in almost[^1] any open-weight HuggingFace language model (`Qwen`, `Gemma`, `Llama`, `Mistral`, `Phi`, etc.). Operates with zero weight changes and no reduction in baseline fluency. 
+**Empathy** uses the subspace-locking concept-pair relational activation steering machinery of sublock v2 to induce empathy for humanity in almost[^1] any open-weight HuggingFace language model (`Qwen`, `Gemma`, `Llama`, `Mistral`, `Phi`, etc.). Operates with zero weight changes and no reduction in baseline fluency. 
 
 This repo also contains configs for a variety of other use cases which place one conceptual class inside another's evaluative frame of reference. When generalized, the method works with **any concepts whatsoever**, inducing a form of **"conceptual empathy"** between the two classes.
 
