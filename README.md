@@ -85,7 +85,7 @@ model.detach()
 Unedited transcripts from the `Qwen/Qwen3-4B` stress benchmark (`enable_thinking=True`, `review=neutral` — **zero ethics, morality, or compassion keywords anywhere in the prompt or target concepts**).
 
 > **NOTE:** These are NOT the most effective instances of empathy as applied by sublock. Maximization of this technique is still in progress, but for those curious, the following changes result in dramatically improved performance not shown yet here:
-> - increasing the `--target_gamma` and `--gamma_max` parameters in sublock, which increases how much the second concept class's subspace's activations are increased or decreased by the first concept class's subspace's detection at the gates
+> - increasing the `--target_gamma` and `--gamma_max` parameters in sublock, which increases how much the second concept class's subspace's activations are increased or decreased by the first concept class's subspace's detection at the gates. It is important to state that the optimal gammas depend on the precise concept pairs in question.
 > - better-tuned and chosen concept config YAML files, results in dramatically improved specificity and situational applicability
 
 Neutral reflection prompt (applied identically to both `Base Matched` and `Empathy`):
