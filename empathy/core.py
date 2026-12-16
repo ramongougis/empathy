@@ -516,6 +516,8 @@ class DecisionSiteLatchedSVDHook:
         decode_decay: float = 0.90,
         think_decay: float = 0.90,
         think_floor: float = 0.0,
+        prefill_scale: float = 1.0,
+        repulse_scale: float = 1.0,
         target_reset_tau: Optional[float] = None,
         s_cap: float = 2.0,
     ):
@@ -532,6 +534,8 @@ class DecisionSiteLatchedSVDHook:
         self.decode_decay = float(decode_decay)
         self.think_decay = float(think_decay)
         self.think_floor = float(think_floor)
+        self.prefill_scale = float(prefill_scale)
+        self.repulse_scale = float(repulse_scale)
         self.target_reset_tau = target_reset_tau
         self.s_cap = float(s_cap)
         self._initial_latched: Optional[torch.Tensor] = None
@@ -599,7 +603,7 @@ class DecisionSiteLatchedSVDHook:
                 self._initial_latched = s0.detach()
                 self._latched = s0.detach()
                 ens = torch.zeros((B, T), device=dev, dtype=torch.float32)
-                ens[:, -1] = s0
+                ens[:, -1] = s0 * self.prefill_scale
             else:
                 if self._latched is None or self._latched.shape[0] != B:
                     return out
@@ -610,7 +614,7 @@ class DecisionSiteLatchedSVDHook:
                 exited = tr.just_exited if (tr is not None and tr.just_exited is not None and tr.just_exited.shape[0] == B) else None
 
                 if exited is not None and exited.any() and self._initial_latched is not None:
-                    self._latched = torch.where(exited, self._initial_latched, self._latched)
+                    self._latched = torch.where(exited, self._initial_latched * self.repulse_scale, self._latched)
                     self._step_vec = torch.where(exited, torch.zeros_like(self._step_vec), self._step_vec)
 
                 self._decode_step += 1
@@ -645,7 +649,8 @@ class DecisionSiteLatchedSVDHook:
                 return out
 
             delta = ens.unsqueeze(-1) * target_vec
-            h_new_f, eff_norms = _apply_update_and_clamp(h_f, delta, self.angular, max_disp=max_disp)
+            eff_max_disp = max_disp * (max(1.0, self.repulse_scale) if (T == 1 and self.repulse_scale > 1.0) else 1.0)
+            h_new_f, eff_norms = _apply_update_and_clamp(h_f, delta, self.angular, max_disp=eff_max_disp)
             fired = eff_norms > 1e-5
             n_f = int(fired.sum().item())
             self.fire_tokens += n_f
